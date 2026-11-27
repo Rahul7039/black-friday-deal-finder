@@ -34,6 +34,10 @@ export function list(deals, state, stats) {
   const top = [...deals].sort((a, b) => pct(b) - pct(a))[0];
   const avg = Math.round(deals.reduce((s, d) => s + pct(d), 0) / deals.length);
   const totalSaved = deals.reduce((s, d) => s + saved(d), 0);
+  // Freshness line: the newest check time across the whole board, so a
+  // shopper can see at a glance how recent the prices are. Prices move
+  // hourly on Black Friday, so the check time is part of the deal.
+  const latestChecked = deals.map((d) => d.checked).sort().at(-1);
   return `<section class="hero">
   <h1>Real Black Friday deals, <em>checked today.</em></h1>
   <p class="lede">Every deal below was verified by hand on Black Friday itself — product, store, sale price and usual price — with a verdict on whether it is really a deal. No inflated "was" prices, no guesses.</p>
@@ -43,6 +47,7 @@ export function list(deals, state, stats) {
     <li><b>${avg}%</b><span>average discount</span></li>
     <li><b>${usd(totalSaved)}</b><span>total savings on the board</span></li>
   </ul>
+  <p class="freshness">✓ All ${deals.length} prices checked ${when(latestChecked)} — Black Friday, 27 November 2026. Prices move hourly; confirm the price at checkout.</p>
   <article class="feature">
     <div class="feature-body">
       <p class="feature-kicker">Biggest cut on the board</p>

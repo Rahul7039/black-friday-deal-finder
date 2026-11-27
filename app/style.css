@@ -87,6 +87,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .stats b { display: block; font-size: 26px; letter-spacing: -0.5px; }
 .stats span { font-size: 13px; color: var(--muted); }
+.freshness { margin: 0 0 20px; font-size: 14px; color: var(--ink-soft); }
 
 .feature {
   display: grid;
